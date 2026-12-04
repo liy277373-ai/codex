@@ -1,0 +1,53 @@
+{
+  "device": {
+    "torch": "2.9.1+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "capability": [
+      12,
+      0
+    ],
+    "gpu_memory_bytes": 8546484224
+  },
+  "training_seconds_including_plots": 409.57731219998095,
+  "command": [
+    "C:\\Users\\32535\\Documents\\ChatGPT\\\u673a\u5668\u5b66\u4e60\\experiments\\pfem\\.venv\\Scripts\\python.exe",
+    "-u",
+    "-m",
+    "practical_problems.Elasticty_holes.geo.exp_elas_PINO_transolver",
+    "--path",
+    "C:\\Users\\32535\\Documents\\ChatGPT\\\u673a\u5668\u5b66\u4e60\\experiments\\pfem\\data\\plate_small.npz",
+    "--out_dir",
+    "C:\\Users\\32535\\Documents\\ChatGPT\\\u673a\u5668\u5b66\u4e60\\experiments\\pfem\\runs\\plate_small",
+    "--ntrain",
+    "32",
+    "--ntest",
+    "8",
+    "--epochs",
+    "500",
+    "--seed",
+    "2026",
+    "--n_layers",
+    "3",
+    "--n_hidden",
+    "128",
+    "--n_heads",
+    "8",
+    "--slice_num",
+    "64",
+    "--lr",
+    "0.002",
+    "--batch_size",
+    "1",
+    "--save_every",
+    "25"
+  ],
+  "final_metrics": {
+    "epoch": 500,
+    "mean_rel_L2_u": 0.0630877218209207,
+    "mean_rel_L2_v": 0.41447801142930984,
+    "std_rel_L2_u": 0.017005469793912414,
+    "std_rel_L2_v": 0.13868514390765996
+  },
+  "nonfinite_samples_skipped": 0
+}

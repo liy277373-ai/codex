@@ -103,6 +103,9 @@ summary = {'test_cases': len(rows), 'model_parameters': sum(p.numel() for p in m
            'pretrain_mean_relative_l2_v': float(np.mean([x['pretrain_relative_l2_v'] for x in rows])),
            'pretrain_mean_relative_l2_vector': float(np.mean([x['pretrain_relative_l2_vector'] for x in rows])),
            'loss_matrix_energy_difference': energy_difference, 'tolerances': {}}
+training_record = json.loads((ROOT/'results/training_run.json').read_text(encoding='utf8'))
+assert np.isclose(summary['pretrain_mean_relative_l2_u'],
+                  training_record['final_metrics']['mean_rel_L2_u'], rtol=1e-4, atol=1e-6)
 for tol in config['comparison_plan']['absolute_tolerances']:
     key = str(tol)
     zero = [x['solves'][key]['zero'] for x in rows]
@@ -135,6 +138,7 @@ for ax, tol in zip(axes, config['comparison_plan']['absolute_tolerances']):
     ax.set_xlabel('独立测试几何种子'); ax.set_ylabel('CG迭代次数')
     ratio = summary['tolerances'][key]['ratio_of_mean_iterations']
     ax.set_title(f'绝对容差 {tol:g}，平均迭代次数比 {ratio:.2f}')
+    ax.set_ylim(0, 1.30*max(x['solves'][key][name]['iterations'] for x in rows for name in ['zero', 'warm']))
     ax.legend(); ax.grid(axis='y', alpha=.2)
 fig.savefig(ROOT/'results/iterations.png', dpi=180); plt.close(fig)
 xy, tri, ref, prediction, solution = display
@@ -144,8 +148,9 @@ panels = [(norm, 'FEM参考位移大小'), (np.linalg.norm(prediction, axis=1), 
           (np.linalg.norm(prediction-ref, axis=1), '预训练绝对误差'),
           (np.linalg.norm(solution, axis=1), '热启动收敛后位移'),
           (np.linalg.norm(solution-ref, axis=1), '热启动绝对误差')]
-for ax, (values, title) in zip(axes.ravel(), panels):
-    image = ax.tripcolor(xy[:, 0], xy[:, 1], tri, values, shading='gouraud', cmap='viridis')
+for panel_index, (ax, (values, title)) in enumerate(zip(axes.ravel(), panels)):
+    limits = {'vmin': 0., 'vmax': float(norm.max())} if panel_index in [0, 1, 3] else {}
+    image = ax.tripcolor(xy[:, 0], xy[:, 1], tri, values, shading='gouraud', cmap='viridis', **limits)
     fig.colorbar(image, ax=ax); ax.set_aspect('equal'); ax.set_title(title)
 for name, label, color in [('zero', '零初值', '#d78d42'), ('warm', '网络初值', '#386f99')]:
     axes[1, 2].semilogy(rows[0]['solves']['0.001'][name]['residual_inf_history'], label=label, color=color)

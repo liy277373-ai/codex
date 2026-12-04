@@ -1,0 +1,43 @@
+C:\Users\32535\Documents\ChatGPT\机器学习\experiments\pfem\.venv\lib\site-packages\timm\models\layers\__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+held-out seed=32: prediction L2(u)=0.05005
+held-out seed=33: prediction L2(u)=0.05055
+held-out seed=34: prediction L2(u)=0.07482
+held-out seed=35: prediction L2(u)=0.07256
+held-out seed=36: prediction L2(u)=0.08465
+held-out seed=37: prediction L2(u)=0.04095
+held-out seed=38: prediction L2(u)=0.04566
+held-out seed=39: prediction L2(u)=0.08546
+{
+  "test_cases": 8,
+  "model_parameters": 289242,
+  "pretrain_mean_relative_l2_u": 0.06308772259550051,
+  "pretrain_std_relative_l2_u": 0.017005473046920776,
+  "pretrain_mean_relative_l2_v": 0.41447801971296205,
+  "pretrain_mean_relative_l2_vector": 0.08652531560649512,
+  "loss_matrix_energy_difference": 3.552713678800501e-15,
+  "tolerances": {
+    "0.001": {
+      "mean_zero_iterations": 282.75,
+      "mean_warm_iterations": 268.875,
+      "ratio_of_mean_iterations": 1.0516039051603905,
+      "mean_zero_relative_l2_vector": 0.0001205632540658101,
+      "mean_warm_relative_l2_vector": 0.0002432112238142629,
+      "max_zero_relative_residual_l2": 0.0012410634226602466,
+      "max_warm_relative_residual_l2": 0.0012511037921292903,
+      "mean_zero_seconds_including_assembly": 0.09994352915964555,
+      "mean_warm_seconds_including_prediction_and_assembly": 0.09825839584421678
+    },
+    "1e-06": {
+      "mean_zero_iterations": 356.5,
+      "mean_warm_iterations": 353.25,
+      "ratio_of_mean_iterations": 1.0092002830856335,
+      "mean_zero_relative_l2_vector": 1.1996743306700208e-06,
+      "mean_warm_relative_l2_vector": 1.0529372183474248e-06,
+      "max_zero_relative_residual_l2": 9.920688445619346e-06,
+      "max_warm_relative_residual_l2": 9.978502209654837e-06,
+      "mean_zero_seconds_including_assembly": 0.10183663749679303,
+      "mean_warm_seconds_including_prediction_and_assembly": 0.10770000833629942
+    }
+  }
+}

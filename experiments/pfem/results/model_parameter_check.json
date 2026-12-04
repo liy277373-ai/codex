@@ -1,0 +1,7 @@
+{
+  "total_parameters": 289242,
+  "parameters_outside_forward_graph": {
+    "placeholder_bc": 128
+  },
+  "active_parameters": 289114
+}

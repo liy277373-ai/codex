@@ -1,0 +1,9 @@
+{
+  "config.json": "ac4bef9235f7e2b24411514c7c9f9b551de60ef5231f3898ef2ae54a5b26eeca",
+  "model.pt": "97044b0b7f83efe0b3035fb2fa2a658e941d8910b8c6d9afb03bb8750fa84fc0",
+  "evaluation.json": "9265b34e9bbeda7dbd5546485403250caa6376802255fdf3f31170ee564fc2d9",
+  "training_metrics.json": "6a84285f6ee1a936d89083f5b04969c6712b9c8a9fedbfd19827354c3e80788f",
+  "training.log": "c3edd415ca8743943dcf21b4f9dd24e274583ced5b90fe772817f29c21e32a90",
+  "iterations.png": "f77ed3a3adc2946a820d4e9f8bae78b598ccc84da1629ba1bb14b467538b43d7",
+  "prediction.png": "e559d0c112cccff66d92678e790bfcb40d52cff3f3e1e21b1366ad621ba88d38"
+}

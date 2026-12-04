@@ -27,8 +27,8 @@ missing = [label for label in expected_labels if not any('('+label+')' in text f
 assert len(maths) == 70
 assert len(tables) == 2
 assert len(drawings) == 26
-assert fills.count('E3EDF4') == 291
-assert fills.count('F1F6FA') == 297
+assert fills.count('E3EDF4') == 330
+assert fills.count('F1F6FA') == 336
 assert set(sizes) <= {'22'}, sizes
 assert not missing, missing
 assert not any('&' in (node.text or '') for math in maths for node in math.findall('.//m:t', ns))

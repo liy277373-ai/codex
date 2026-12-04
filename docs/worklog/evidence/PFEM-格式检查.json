@@ -1,0 +1,12 @@
+{
+  "file": "output\\PFEM段落对照_11磅\\PFEM_全文段落中英对照_11磅.docx",
+  "sha256": "677e1cb95a35838e5263ceeb932899cd5a1cf37aef33160f6d7ecb62ba370457",
+  "bytes": 31174957,
+  "native_equations": 70,
+  "numbered_equations": 68,
+  "editable_tables": 2,
+  "scientific_figures": 26,
+  "english_paragraphs": 291,
+  "chinese_paragraphs_including_notes": 297,
+  "font_size_pt": 11
+}

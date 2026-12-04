@@ -1,0 +1,8 @@
+{
+  "geometry_seed": 32,
+  "energy_absolute_difference": 3.552713678800501e-15,
+  "gradient_max_absolute_difference": 2.220446049250313e-15,
+  "reference_relative_residual_l2": 1.1439077303758286e-13,
+  "constitutive_model": "plane_stress",
+  "passed": true
+}
